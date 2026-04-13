@@ -1,0 +1,47 @@
+/* Hero section */
+.hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      padding: 44px 0 28px;
+      align-items: center;
+}
+
+.hero h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+}
+
+.hero p {
+      margin: 0 0 18px;
+      color: var(--ink-600);
+}
+
+.cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+}
+
+.btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+}
+
+.hero .btn:not(.primary) {
+      background: rgba(25, 25, 112, 0.82);
+      border-color: rgba(25, 25, 112, 0.82);
+      color: #ffffff;
+}
+.hero .btn:not(.primary):hover {
+      background: rgba(25, 25, 112, 0.9);
+      border-color: rgba(25, 25, 112, 0.9);
+}
+/* Homepage features section - light blue cards only on home */
+.features .card {
+      background: #e6f2ff; /* light blue */
+      border-color: #cfe6ff;
+}

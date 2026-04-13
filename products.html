@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Events & Orders — Blast</title>
+		<link rel="stylesheet" href="styles.css">
+		<link rel="icon" href="logo.png">
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container nav">
+				<a class="brand" href="index.html">
+					<img src="logo.png" alt="Blast logo">
+					<span>Blast</span>
+				</a>
+				<nav class="nav-links" aria-label="Primary">
+					<a href="index.html">Home</a>
+					<a href="register.html">Registration</a>
+					<a href="products.html" aria-current="page">Products</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="container">
+			<section>
+				<h1 class="section-title">Featured Events</h1>
+				<p class="muted">Choose your quantity and add to cart. Totals update automatically.</p>
+			</section>
+
+			<section class="grid-2 themed-cards">
+				<div class="products">
+					<article class="product card" data-id="mfest" data-price="59">
+						<img src="Summer Music Festival.png" alt="Summer Music Festival">
+						<div class="card-body">
+							<h3>Summer Music Festival</h3>
+							<p class="muted">A full-day outdoor concert with top artists across two stages.</p>
+							<p class="price">59 DT</p>
+							<div class="qty-row">
+								<label class="muted" for="q-mfest">Qty</label>
+								<input id="q-mfest" type="number" min="0" value="0" inputmode="numeric">
+							</div>
+						</div>
+					</article>
+
+					<article class="product card" data-id="carxpo" data-price="35">
+						<img src="International Auto Expo.png" alt="International Auto Expo">
+						<div class="card-body">
+							<h3>International Auto Expo</h3>
+							<p class="muted">Experience concept cars, classic collections, and electric innovations.</p>
+							<p class="price">35 DT</p>
+							<div class="qty-row">
+								<label class="muted" for="q-carxpo">Qty</label>
+								<input id="q-carxpo" type="number" min="0" value="0" inputmode="numeric">
+							</div>
+						</div>
+					</article>
+
+					<article class="product card" data-id="cinema" data-price="12">
+						<img src="Indie Cinema Night.png" alt="Indie Cinema Night">
+						<div class="card-body">
+							<h3>Indie Cinema Night</h3>
+							<p class="muted">Award-winning indie films with a live Q&A session.</p>
+							<p class="price">12 DT</p>
+							<div class="qty-row">
+								<label class="muted" for="q-cinema">Qty</label>
+								<input id="q-cinema" type="number" min="0" value="0" inputmode="numeric">
+							</div>
+						</div>
+					</article>
+
+					<article class="product card" data-id="djset" data-price="25">
+						<img src="Rooftop Dj Set.png" alt="City Rooftop DJ Set">
+						<div class="card-body">
+							<h3>Rooftop DJ Set</h3>
+							<p class="muted">Sunset beats with skyline views. Limited capacity.</p>
+							<p class="price">25 DT</p>
+							<div class="qty-row">
+								<label class="muted" for="q-djset">Qty</label>
+								<input id="q-djset" type="number" min="0" value="0" inputmode="numeric">
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<aside class="order-summary card" aria-label="Order summary">
+					<div class="card-body">
+						<h3>Your Cart</h3>
+						<div id="summary-items" class="muted">
+							No items yet.
+						</div>
+						<div class="summary-row">
+							<span>Subtotal</span>
+							<strong id="subtotal">DT 0.00</strong>
+						</div>
+						<div class="summary-row">
+							<span>Service fee (5%)</span>
+							<strong id="fees">DT 0.00</strong>
+						</div>
+						<div class="summary-row">
+							<span>Tax (7%)</span>
+							<strong id="tax">DT 0.00</strong>
+						</div>
+						<div class="summary-row summary-total">
+							<span>Total</span>
+							<strong id="grand">DT 0.00</strong>
+						</div>
+						<div class="form-actions">
+							<button class="btn primary" type="button" id="checkout" disabled>Checkout</button>
+							<button class="btn" type="button" id="clear">Clear</button>
+						</div>
+						<p class="help">Adjust quantities to update totals. This demo does not process real payments.</p>
+					</div>
+				</aside>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container footer-grid">
+				<p class="muted">Contact: <a href="mailto:hello@blast.events">hello@blast.events</a> · WhatsApp: <a href="https://wa.me/21600000000">+216 00 000 000</a></p>
+				<p class="muted">© <span id="y"></span> Blast · <a href="#">Legal Notices</a></p>
+			</div>
+		</footer>
+
+		<script>
+			/* Minimal JS for dynamic totals and validation */
+			(function () {
+				var currency = function (n) { return 'DT ' + n.toFixed(2); };
+				var products = Array.prototype.slice.call(document.querySelectorAll('.product'));
+				var summary = document.getElementById('summary-items');
+				var subtotalEl = document.getElementById('subtotal');
+				var feesEl = document.getElementById('fees');
+				var taxEl = document.getElementById('tax');
+				var grandEl = document.getElementById('grand');
+				var checkoutBtn = document.getElementById('checkout');
+				var clearBtn = document.getElementById('clear');
+
+				function recalc() {
+					var items = [];
+					var subtotal = 0;
+					products.forEach(function (p) {
+						var price = Number(p.getAttribute('data-price') || 0);
+						var input = p.querySelector('input[type="number"]');
+						var qty = Math.max(0, Number(input.value || 0));
+						input.value = String(qty);
+						if (qty > 0) {
+							var total = price * qty;
+							subtotal += total;
+							items.push('<div class="summary-row"><span>' +
+								p.querySelector('h3').textContent + ' × ' + qty +
+								'</span><strong>' + currency(total) + '</strong></div>');
+						}
+					});
+					summary.innerHTML = items.length ? items.join('') : 'No items yet.';
+					subtotalEl.textContent = currency(subtotal);
+					var fees = subtotal * 0.05;
+					var tax = subtotal * 0.07;
+					var grand = subtotal + fees + tax;
+					feesEl.textContent = currency(fees);
+					taxEl.textContent = currency(tax);
+					grandEl.textContent = currency(grand);
+					checkoutBtn.disabled = grand <= 0;
+				}
+
+				products.forEach(function (p) {
+					var input = p.querySelector('input[type="number"]');
+					input.addEventListener('input', recalc);
+				});
+				clearBtn.addEventListener('click', function () {
+					products.forEach(function (p) {
+						p.querySelector('input[type="number"]').value = '0';
+					});
+					recalc();
+				});
+				(document.getElementById('y') || {}).textContent = new Date().getFullYear();
+				recalc();
+			}());
+		</script>
+	</body>
+	</html>
+
+

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Register — Blast Notifications</title>
+		<link rel="stylesheet" href="styles.css">
+		<link rel="icon" href="logo.png">
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container nav">
+				<a class="brand" href="index.html">
+					<img src="logo.png" alt="Blast logo">
+					<span>Blast</span>
+				</a>
+				<nav class="nav-links" aria-label="Primary">
+					<a href="index.html">Home</a>
+					<a href="register.html" aria-current="page">Registration</a>
+					<a href="products.html">Products</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="container">
+			<section>
+				<h1 class="section-title">Sign up for event alerts</h1>
+				<p class="muted">Create your alert profile to receive newsletters and promotional offers tailored to your preferences.</p>
+			</section>
+
+			<section class="card themed-card">
+				<div class="card-body">
+					<form action="#" method="post" novalidate>
+						<div class="form-row">
+							<div class="form-control">
+								<label for="firstName">First Name</label>
+								<input id="firstName" name="firstName" type="text" placeholder="e.g. yasmine" required>
+							</div>
+							<div class="form-control">
+								<label for="lastName">Last Name</label>
+								<input id="lastName" name="lastName" type="text" placeholder="e.g. rebai" required>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-control">
+								<label for="email">Email</label>
+								<input id="email" name="email" type="email" placeholder="you@example.com" required>
+							</div>
+							<div class="form-control">
+								<label for="phone">Phone Number</label>
+								<input id="phone" name="phone" type="tel" inputmode="tel" pattern="^[0-9+\\-\\s]{6,}$" placeholder="+216 00 000 000" required>
+								<span class="help">Digits, spaces, + and - allowed.</span>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-control">
+								<label for="dob">Date of Birth</label>
+								<input id="dob" name="dob" type="date" required>
+							</div>
+							<div class="form-control">
+								<label for="username">Username</label>
+								<input id="username" name="username" type="text" minlength="4" maxlength="18" pattern="^[a-zA-Z0-9_]+$" placeholder="letters, numbers, underscore" required>
+								<span class="help">4–18 characters, letters/numbers/underscore only.</span>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-control">
+								<label for="password">Password</label>
+								<input id="password" name="password" type="password" minlength="8" pattern="^(?=.*[A-Za-z])(?=.*\\d).{8,}$" placeholder="Min 8 chars, 1 letter & 1 number" required>
+								<span class="help">At least 8 characters with one letter and one number.</span>
+							</div>
+							<div class="form-control">
+								<label for="confirm">Confirm Password</label>
+								<input id="confirm" name="confirm" type="password" minlength="8" required>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-control">
+								<label for="pref-news">Email Preferences</label>
+								<select id="pref-news" name="prefNews">
+									<option value="all">All updates</option>
+									<option value="weekly">Weekly digest</option>
+									<option value="alerts">Only important alerts</option>
+									<option value="none">No newsletters</option>
+								</select>
+							</div>
+							<div class="form-control">
+								<label for="offers">Promotional Offers</label>
+								<select id="offers" name="offers">
+									<option value="yes">Receive promotions</option>
+									<option value="no">No promotions</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button class="btn primary" type="submit">Create Account</button>
+							<button class="btn" type="reset">Reset</button>
+						</div>
+						<p class="help">By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container footer-grid">
+				<p class="muted">Contact: <a href="mailto:hello@blast.events">hello@blast.events</a> · WhatsApp: <a href="https://wa.me/21600000000">+216 00 000 000</a></p>
+				<p class="muted">© <span id="y"></span> Blast · <a href="#">Legal Notices</a></p>
+			</div>
+		</footer>
+
+		<script>
+			/* Match password confirmation and show constraint validation messages */
+			(function () {
+				var pwd = document.getElementById('password');
+				var cfm = document.getElementById('confirm');
+				function syncValidity() {
+					if (!cfm.value) { cfm.setCustomValidity(''); return; }
+					cfm.setCustomValidity(cfm.value === pwd.value ? '' : 'Passwords do not match');
+				}
+				pwd.addEventListener('input', syncValidity);
+				cfm.addEventListener('input', syncValidity);
+				(document.getElementById('y') || {}).textContent = new Date().getFullYear();
+			}());
+		</script>
+	</body>
+	</html>
+
+

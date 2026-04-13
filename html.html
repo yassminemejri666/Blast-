@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+      <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Blast — Discover Events, Buy Tickets</title>
+            <link rel="stylesheet" href="styles.css">
+            <link rel="icon" href="logo.png">
+            <meta name="description" content="Blast is an event aggregation platform for music, automotive, and cinema. Discover events and buy tickets easily.">
+      </head>
+      <body>
+            <header class="site-header">
+                  <div class="container nav">
+                        <a class="brand" href="index.html" aria-label="Blast home">
+                              <img src="logo.png" alt="Blast logo">
+                              <span>Blast</span>
+                        </a>
+                        <nav class="nav-links" aria-label="Primary">
+                              <a href="index.html" aria-current="page">Home</a>
+                              <a href="register.html">Registration</a>
+                              <a href="products.html">Products</a>
+                        </nav>
+                  </div>
+            </header>
+
+            <main>
+                  <section class="hero container">
+                        <div>
+                              <h1>All the events you love in one place</h1>
+                              <p>
+                                    Blast aggregates concerts, automotive shows, film screenings and more.
+                                    Browse curated lineups, compare prices, and buy tickets with confidence.
+                              </p>
+                              <div class="cta-row">
+                                    <a class="btn primary" href="products.html">Browse Events</a>
+                                    <a class="btn" href="register.html">Get Notifications</a>
+                              </div>
+                              <div class="socials" aria-label="Social links">
+                                    <a href="#" aria-label="Facebook">
+                                          <img src="browse.png" alt="">
+                                    </a>
+                                    <a href="#" aria-label="Instagram">
+                                          <img src="bell.png" alt="">
+                                    </a>
+                              </div>
+                        </div>
+                        <div class="card">
+                              <img src="Live stage.png" alt="Crowd at a music festival">
+                        </div>
+                  </section>
+
+                  <section class="container features">
+                        <h2 class="section-title">Why Blast?</h2>
+                        <div class="grid-3">
+                              <article class="card">
+                                    <img src="Automotive show.png" alt="Automotive show">
+                                    <div class="card-body">
+                                          <h3>Curated Events</h3>
+                                          <p class="muted">Only the best concerts, auto expos, and cinema nights, updated daily.</p>
+                                    </div>
+                              </article>
+                              <article class="card">
+                                    <img src="Cinema night.png" alt="Cinema night">
+                                    <div class="card-body">
+                                          <h3>Transparent Pricing</h3>
+                                          <p class="muted">See fees upfront and compare ticket tiers across organizers.</p>
+                                    </div>
+                              </article>
+                              <article class="card">
+                                    <img src="Summer Music Festival.png" alt="Live stage">
+                                    <div class="card-body">
+                                          <h3>Instant Alerts</h3>
+                                          <p class="muted">Register to get personalized drops for artists and categories you love.</p>
+                                    </div>
+                              </article>
+                        </div>
+                  </section>
+            </main>
+
+            <footer class="site-footer">
+                  <div class="container footer-grid">
+                        <p class="muted">Contact: <a href="mailto:hello@blast.events">hello@blast.events</a> · WhatsApp: <a href="https://wa.me/21600000000">+216 00 000 000</a></p>
+                        <p class="muted">© <span id="y"></span> Blast · <a href="#">Legal Notices</a></p>
+                  </div>
+            </footer>
+            <script>
+                  /* Update copyright year without external JS */
+                  (document.getElementById('y') || {}).textContent = new Date().getFullYear();
+            </script>
+      </body>
+      </html>
